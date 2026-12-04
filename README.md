@@ -140,6 +140,7 @@ See `.env.example`. Notable variables:
 | `APP_URL` | Base URL for links in invite and reset emails |
 | `RESEND_API_KEY`, `EMAIL_FROM` | Transactional email. Without a key, admins get a copyable one-time link instead |
 | `NEXT_PUBLIC_DEMO_MODE` | Shows demo credentials on the sign-in page. Leave unset on customer deployments |
+| `NEXT_PUBLIC_ELEMENTS_ON` | Off while the pilot runs: Gateway and Peak are hidden everywhere (sidebar, Element pages, Workers and carer app, Action Centre, events to Canvas). Set to `1` and redeploy to show them again |
 
 ## Operations
 

@@ -20,6 +20,7 @@ import { resolveElementsEventAction } from "./actions";
 import { CLIENT_NAME_SELECT, clientName } from "@/lib/clients";
 import { expiryState } from "@/lib/compliance";
 import { prisma } from "@/lib/db";
+import { elementsOn } from "@/lib/elements-flag";
 import { cn, formatCurrency, formatDate, formatHours, formatTime } from "@/lib/utils";
 import { Card } from "@/components/ui";
 
@@ -259,7 +260,7 @@ export async function ActionCentre({ agencyId, isAdmin }: { agencyId: string; is
   }
 
   // Raised by Gateway (calls, texts, web chat) and Peak (perks to give).
-  for (const ev of fromElements) {
+  for (const ev of elementsOn() ? fromElements : []) {
     const data = (ev.data ?? {}) as Record<string, unknown>;
     const s = (k: string) => (typeof data[k] === "string" && data[k] ? (data[k] as string) : null);
     const who = s("contactName") ?? s("name") ?? (s("contact")?.startsWith("web:") ? "A web chat visitor" : s("contact")) ?? "Someone";

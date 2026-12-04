@@ -1,7 +1,10 @@
 import Link from "next/link";
 import { ArrowUpRight, Headset, Puzzle, Sparkles, Plus } from "lucide-react";
 
+import { redirect } from "next/navigation";
+
 import { requireAdmin } from "@/lib/auth";
+import { elementsOn } from "@/lib/elements-flag";
 import { Card, PageHeader, buttonClass, subtleButtonClass } from "@/components/ui";
 import { getAvailableAddons } from "@/lib/addons";
 import { installAddonAction, uninstallAddonAction } from "./actions";
@@ -15,6 +18,8 @@ const ICONS = {
 
 export default async function AddonsPage({ searchParams }: { searchParams: Promise<{ error?: string; on?: string }> }) {
   const user = await requireAdmin();
+  // Hidden while the pilot runs.
+  if (!elementsOn()) redirect("/qualifiers");
   const { error, on } = await searchParams;
   const addons = await getAvailableAddons(user.agencyId);
 

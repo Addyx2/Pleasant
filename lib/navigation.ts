@@ -17,6 +17,7 @@ import {
   type LucideIcon,
 } from "lucide-react";
 
+import { elementsOn } from "./elements-flag";
 import { canAccess } from "./permissions";
 
 export interface NavItem {
@@ -144,7 +145,8 @@ export function navForRole(role: string): {
     [
       { key: "pleasant", label: "Pleasant", links: allowed([HOME_ITEM]), sections },
       { key: "persona", label: "Persona", links: allowed(PERSONA_LINKS), sections: [] },
-      { key: "elements", label: "Elements", links: allowed(ELEMENT_LINKS), sections: [] },
+      // Gateway and Peak are hidden while the pilot runs.
+      { key: "elements", label: "Elements", links: elementsOn() ? allowed(ELEMENT_LINKS) : [], sections: [] },
     ] satisfies NavGroup[]
   ).filter((g) => g.links.length + g.sections.length > 0);
   return {

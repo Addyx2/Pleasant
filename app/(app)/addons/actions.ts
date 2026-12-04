@@ -6,6 +6,7 @@ import { redirect } from "next/navigation";
 import { requireAdmin } from "@/lib/auth";
 import { recordAudit } from "@/lib/audit";
 import { installAddon, uninstallAddon } from "@/lib/addons";
+import { elementsOn } from "@/lib/elements-flag";
 import { syncGatewayDirectory } from "@/lib/elements-sync";
 
 const NAMES = { GATEWAY: "Gateway", PEAK: "Peak" } as const;
@@ -17,6 +18,7 @@ function keyOf(formData: FormData) {
 
 export async function installAddonAction(formData: FormData) {
   const user = await requireAdmin();
+  if (!elementsOn()) redirect("/qualifiers");
   const key = keyOf(formData);
   if (!key) return;
   const problem = await installAddon(user.agency, key);

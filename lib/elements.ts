@@ -5,6 +5,7 @@ import { createRemoteJWKSet, jwtVerify } from "jose";
 
 import { signedAssertion } from "@/lib/aultrum-id";
 import { prisma } from "@/lib/db";
+import { elementsOn } from "@/lib/elements-flag";
 
 // Aultrum Elements (Gateway and Peak) run in the Elements console at
 // canvas.aultrum.co.uk. Pleasant switches them on per agency, shows their
@@ -67,7 +68,9 @@ export async function elementScreenUrl(
   return json.url;
 }
 
+/** The agency's installation, or null when it's off or Elements are hidden in the pilot. */
 export async function installationFor(agencyId: string, key: AddonKey): Promise<string | null> {
+  if (!elementsOn()) return null;
   const row = await prisma.agencyAddon.findUnique({
     where: { agencyId_key: { agencyId, key } },
     select: { installed: true, active: true, elementsInstallationId: true },

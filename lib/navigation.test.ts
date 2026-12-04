@@ -21,6 +21,30 @@ test("managers don't see finance or workspace admin in navigation", () => {
 });
 
 test("the sidebar is grouped Pleasant / Persona / Elements", () => {
+  const before = process.env.NEXT_PUBLIC_ELEMENTS_ON;
+  process.env.NEXT_PUBLIC_ELEMENTS_ON = "1";
+  try {
+    elementsShown();
+  } finally {
+    if (before === undefined) delete process.env.NEXT_PUBLIC_ELEMENTS_ON;
+    else process.env.NEXT_PUBLIC_ELEMENTS_ON = before;
+  }
+});
+
+test("while the pilot runs, Gateway and Peak are hidden", () => {
+  const before = process.env.NEXT_PUBLIC_ELEMENTS_ON;
+  delete process.env.NEXT_PUBLIC_ELEMENTS_ON;
+  try {
+    assert.deepEqual(navForRole("ADMIN").groups.map((g) => g.label), ["Pleasant", "Persona"]);
+    assert.deepEqual(navForRole("MANAGER").groups.map((g) => g.label), ["Pleasant", "Persona"]);
+    const pages = navForRole("ADMIN").pages.map((p) => p.href);
+    assert.ok(!pages.some((h) => h.startsWith("/addons")));
+  } finally {
+    if (before !== undefined) process.env.NEXT_PUBLIC_ELEMENTS_ON = before;
+  }
+});
+
+function elementsShown() {
   const admin = navForRole("ADMIN").groups;
   assert.deepEqual(admin.map((g) => g.label), ["Pleasant", "Persona", "Elements"]);
   assert.deepEqual(admin[1].links.map((l) => l.label), ["Overview", "Pushbots", "Assist", "Qualifiers"]);
@@ -30,7 +54,7 @@ test("the sidebar is grouped Pleasant / Persona / Elements", () => {
   assert.deepEqual(manager.map((g) => g.label), ["Pleasant", "Persona", "Elements"]);
   assert.deepEqual(manager[2].links.map((l) => l.label), ["Gateway", "Peak"]);
   assert.deepEqual(navForRole("STAFF").groups, []);
-});
+}
 
 test("sections have unique keys and icons, and features are listed as text", () => {
   const sections = navForRole("ADMIN").groups.flatMap((g) => g.sections);
