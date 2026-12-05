@@ -40,7 +40,7 @@ export default async function AppLayout({ children }: { children: React.ReactNod
         <CommandPalette role={user.role} />
         <AssistPanel role={user.role} firstName={user.firstName} />
 
-        <aside className="fixed inset-y-0 left-0 z-30 hidden w-64 flex-col border-r border-slate-200 bg-white lg:flex group-data-[sidebar=rail]/shell:w-16">
+        <aside className="fixed inset-y-0 left-0 z-30 hidden w-64 flex-col border-r border-slate-200 bg-white lg:flex group-data-[sidebar=rail]/shell:w-[88px]">
           <div className="flex items-center gap-3 pl-6 pr-3 pt-6 group-data-[sidebar=rail]/shell:flex-col group-data-[sidebar=rail]/shell:gap-2 group-data-[sidebar=rail]/shell:px-0">
             <AppMark className="h-9 w-9" />
             <div className="min-w-0 flex-1 leading-tight group-data-[sidebar=rail]/shell:hidden">
@@ -72,7 +72,7 @@ export default async function AppLayout({ children }: { children: React.ReactNod
           </div>
         </aside>
 
-        <div className="lg:pl-64 lg:group-data-[sidebar=rail]/shell:pl-16">
+        <div className="lg:pl-64 lg:group-data-[sidebar=rail]/shell:pl-[88px]">
           <MobileHeader user={user} />
           <main id="main" className="mx-auto w-full max-w-6xl px-4 py-6 sm:px-6 lg:px-10 lg:py-8">
             {children}

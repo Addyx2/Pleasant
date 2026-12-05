@@ -81,11 +81,19 @@ function Section({ section, current }: { section: NavSection; current: string | 
   );
 }
 
+// Each icon carries its name underneath, so the rail reads without hovering.
 const railButton = (active: boolean) =>
   cn(
-    "flex h-9 w-9 items-center justify-center rounded-lg transition duration-150",
+    "flex w-[72px] flex-col items-center justify-center gap-1 rounded-lg px-1 py-1.5 transition duration-150",
     active ? "bg-brand-50 text-brand-600 ring-1 ring-inset ring-brand-600/10" : "text-slate-500 hover:bg-slate-100 hover:text-slate-800",
   );
+
+function RailLabel({ children }: { children: React.ReactNode }) {
+  return <span className="max-w-full truncate text-[10.5px] font-medium leading-none">{children}</span>;
+}
+
+/** The name shown under a rail icon: Persona's overview reads as "Persona". */
+const railName = (group: NavGroup, item: NavItem) => (group.key === "persona" && item.href === "/persona" ? "Persona" : item.label);
 
 /** Icon-only sidebar: each section opens a fly-out with its features on hover, focus or click. */
 function RailNav({ groups, current }: { groups: NavGroup[]; current: string | null }) {
@@ -128,6 +136,7 @@ function RailNav({ groups, current }: { groups: NavGroup[]; current: string | nu
                 className={railButton(current === link.href)}
               >
                 {Icon ? <Icon className="h-4 w-4" /> : null}
+                <RailLabel>{railName(group, link)}</RailLabel>
               </Link>
             );
           })}
@@ -155,12 +164,13 @@ function RailNav({ groups, current }: { groups: NavGroup[]; current: string | nu
                   className={railButton(holdsActive)}
                 >
                   <section.icon className="h-4 w-4" />
+                  <RailLabel>{section.title}</RailLabel>
                 </button>
                 {isOpen ? (
                   <div
                     onMouseEnter={cancelClose}
                     style={{ top: fly.top }}
-                    className="fixed left-[4.5rem] z-40 w-52 rounded-xl border border-slate-200 bg-white p-1.5 shadow-pop"
+                    className="fixed left-[92px] z-40 w-52 rounded-xl border border-slate-200 bg-white p-1.5 shadow-pop"
                   >
                     <p className="px-3 pb-1 pt-1.5 text-[11px] font-semibold uppercase tracking-wider text-slate-400">
                       {section.title}

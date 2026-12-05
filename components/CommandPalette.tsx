@@ -254,11 +254,12 @@ export function CommandPaletteTrigger({ className, followRail = false }: { class
         aria-label="Search"
         title="Search (⌘K)"
         className={cn(
-          "mx-auto flex h-9 w-9 items-center justify-center rounded-lg border border-slate-200 bg-slate-50/70 text-slate-500 transition hover:border-slate-300 hover:bg-white",
+          "mx-auto flex w-[72px] flex-col items-center justify-center gap-1 rounded-lg border border-slate-200 bg-slate-50/70 px-1 py-1.5 text-slate-500 transition hover:border-slate-300 hover:bg-white",
           className,
         )}
       >
         <Search className="h-4 w-4" />
+        <span className="text-[10.5px] font-medium leading-none">Search</span>
       </button>
     );
   }

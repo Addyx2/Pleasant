@@ -88,11 +88,14 @@ export function SidebarToggle({ className }: { className?: string }) {
       aria-label={label}
       title={`${label} (⌘\\)`}
       className={cn(
-        "flex h-8 w-8 shrink-0 items-center justify-center rounded-lg text-slate-400 transition hover:bg-slate-100 hover:text-slate-700",
+        rail
+          ? "flex w-[72px] shrink-0 flex-col items-center justify-center gap-1 rounded-lg px-1 py-1.5 text-slate-500 transition hover:bg-slate-100 hover:text-slate-800"
+          : "flex h-8 w-8 shrink-0 items-center justify-center rounded-lg text-slate-400 transition hover:bg-slate-100 hover:text-slate-700",
         className,
       )}
     >
       {rail ? <PanelLeftOpen className="h-4 w-4" /> : <PanelLeftClose className="h-4 w-4" />}
+      {rail ? <span className="text-[10.5px] font-medium leading-none">Expand</span> : null}
     </button>
   );
 }
