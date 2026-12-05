@@ -25,7 +25,8 @@ export default async function AppLayout({ children }: { children: React.ReactNod
   // Carers live in the Workers app; the back office is for admins and managers.
   if (!isOpsRole(user.role)) redirect("/workforce");
   const jar = await cookies();
-  const rail = jar.get(RAIL_COOKIE)?.value === "1";
+  // The icon sidebar is the default; the wide one only once someone expands it.
+  const rail = jar.get(RAIL_COOKIE)?.value !== "0";
   const closed = (jar.get(CLOSED_COOKIE)?.value ?? "").split(",").filter(Boolean);
 
   return (
