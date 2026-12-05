@@ -37,9 +37,10 @@ export interface NavSection {
 
 export const HOME_ITEM: NavItem = {
   href: "/qualifiers",
-  label: "Qualifiers",
+  // "Home", so it isn't confused with Persona's Qualifiers page.
+  label: "Home",
   icon: LayoutDashboard,
-  keywords: "dashboard home overview oversight quality index",
+  keywords: "dashboard home overview oversight quality index qualifiers",
 };
 
 export const NAV_SECTIONS: NavSection[] = [

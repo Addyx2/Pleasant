@@ -30,7 +30,7 @@ import { StatusBadge } from "@/components/status";
 import { setInvoiceStatusAction } from "@/app/(app)/billing/actions";
 import { clientName } from "@/lib/clients";
 
-export const metadata = { title: "Qualifiers" };
+export const metadata = { title: "Home" };
 export const dynamic = "force-dynamic";
 
 function headerCopy(role: string) {
