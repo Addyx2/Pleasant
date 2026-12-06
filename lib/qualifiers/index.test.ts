@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 
-import { score, summarise, type Record90 } from "./index";
+import { readinessLight, score, summarise, type Record90 } from "./index";
 
 const now = new Date(Date.UTC(2026, 10, 15, 12));
 const daysAgo = (d: number, h = 8) => new Date(now.getTime() - d * 86_400_000 + (h - 12) * 3_600_000);
@@ -93,4 +93,13 @@ test("summarise averages only scored, ready carers and lists who to review", () 
   assert.equal(all[1].band, "watch");
   assert.deepEqual(all[1].weak, ["Quality"]);
   assert.equal(s.index, Math.round((all[0].index! + all[1].index!) / 2));
+});
+
+test("readiness shows as green, orange or red, never a number", () => {
+  assert.equal(readinessLight(100), "green");
+  assert.equal(readinessLight(80), "orange", "over 48 hours in a week");
+  assert.equal(readinessLight(75), "orange", "one short rest");
+  assert.equal(readinessLight(50), "orange");
+  assert.equal(readinessLight(25), "red", "short rests keep happening");
+  assert.equal(readinessLight(null), null, "no shifts to judge by");
 });

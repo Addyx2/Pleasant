@@ -1,8 +1,8 @@
 import Link from "next/link";
-import { Gauge, ShieldAlert, Sparkles } from "lucide-react";
+import { AlertTriangle, CheckCircle2, Gauge, ShieldAlert, Sparkles, XCircle } from "lucide-react";
 
 import { requireOps } from "@/lib/auth";
-import { BANDS, LAYERS, qualifiers, summarise, WINDOW_DAYS, type Band } from "@/lib/qualifiers";
+import { BANDS, LAYERS, LIGHTS, qualifiers, readinessLight, summarise, WINDOW_DAYS, type Band } from "@/lib/qualifiers";
 import { savedSummary } from "@/lib/qualifiers/summary";
 import { Badge, Card, EmptyState, buttonClass } from "@/components/ui";
 import { cn } from "@/lib/utils";
@@ -18,6 +18,25 @@ const ORDER: Band[] = ["blocked", "support", "watch", "good", "excellent", "new"
 function Score({ value }: { value: number | null }) {
   if (value === null) return <span className="text-slate-300">—</span>;
   return <span className={cn("tabular font-semibold", value >= 85 ? "text-emerald-700" : value >= 70 ? "text-sky-700" : value >= 50 ? "text-amber-700" : "text-red-700")}>{value}</span>;
+}
+
+const LIGHT_STYLE = {
+  green: { icon: CheckCircle2, className: "text-emerald-700" },
+  orange: { icon: AlertTriangle, className: "text-amber-600" },
+  red: { icon: XCircle, className: "text-red-700" },
+} as const;
+
+/** Readiness as a green, orange or red light with an icon, never a number. */
+function ReadinessLight({ value }: { value: number | null }) {
+  const light = readinessLight(value);
+  if (!light) return <span className="text-slate-300">—</span>;
+  const { icon: Icon, className } = LIGHT_STYLE[light];
+  return (
+    <span className={cn("inline-flex items-center gap-1.5 font-semibold", className)}>
+      <Icon className="h-4 w-4" aria-hidden />
+      {LIGHTS[light].label}
+    </span>
+  );
 }
 
 export default async function QualifiersPage({ searchParams }: { searchParams: Promise<{ band?: string; error?: string }> }) {
@@ -118,7 +137,7 @@ export default async function QualifiersPage({ searchParams }: { searchParams: P
                   </td>
                   {LAYERS.map((l) => (
                     <td key={l.key} className="px-4 py-3">
-                      <Score value={q.layers[l.key].score} />
+                      {l.key === "readiness" ? <ReadinessLight value={q.layers[l.key].score} /> : <Score value={q.layers[l.key].score} />}
                       <ul className="mt-1 space-y-0.5 text-xs text-slate-500">
                         {q.layers[l.key].facts.map((f) => <li key={f}>{f}</li>)}
                       </ul>

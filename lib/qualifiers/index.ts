@@ -56,6 +56,18 @@ export const BANDS: Record<Band, { label: string; tone: "green" | "blue" | "ambe
   new: { label: "New", tone: "slate" },
 };
 
+/**
+ * Readiness is shown as a traffic light, not a number: green when the carer
+ * always gets 11 hours' rest and stays under 48 hours a week, orange after one
+ * short rest or a heavy week, red when it keeps happening. Null with no shifts.
+ */
+export type Light = "green" | "orange" | "red";
+export const LIGHTS: Record<Light, { label: string }> = { green: { label: "Ready" }, orange: { label: "Check" }, red: { label: "At risk" } };
+export function readinessLight(score: number | null): Light | null {
+  if (score === null) return null;
+  return score >= 85 ? "green" : score >= 50 ? "orange" : "red";
+}
+
 /** Everything the index is worked out from, for one carer. */
 export interface Record90 {
   staffId: string;
